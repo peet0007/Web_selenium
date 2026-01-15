@@ -1,0 +1,10 @@
+selenium==4.17.2
+pytest==8.0.2
+behave==1.2.6
+webdriver-manager==4.0.1
+pyyaml==6.0.1
+pytest-html==4.1.1
+pytest-xdist==3.5.0
+beautifulsoup4
+pillow
+pytesseract

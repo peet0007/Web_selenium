@@ -1,0 +1,10 @@
+reports/
+__pycache__/
+*.pyc
+
+core/*.json
+core/ui_visual_memory.json
+core/intent_graph.json
+core/digital_twin.json
+core/dom_memory.json
+core/risk_memory.json
