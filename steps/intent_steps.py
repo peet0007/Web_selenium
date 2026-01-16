@@ -24,4 +24,11 @@ def mcp_do_action(context, action):
 
 @then("MCP user should be on {page}")
 def mcp_verify_page(context, page):
-    assert page.lower() in context.driver.current_url.lower()
+    expected = {
+    "dashboardpage": "logged-in-successfully"
+    }
+
+    target = expected.get(page.lower(), page.lower())
+
+    assert target in context.driver.current_url.lower()
+

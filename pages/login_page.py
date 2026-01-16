@@ -17,7 +17,7 @@ class LoginPage:
 
     def load(self):
         self.driver.get("https://practicetestautomation.com/practice-test-login/")
-        VisualEngine().perceive(self.driver, "LoginPage")
+        VisualEngine().analyze(self.driver, "LoginPage")
         DigitalTwinEngine().sync("LoginPage")
 
 
@@ -25,10 +25,6 @@ class LoginPage:
         self.username.find().send_keys(user)
         self.password.find().send_keys(pwd)
         self.submit.find().click()
-
-        # Declare flow context
-        self.driver.context.current_page = "LoginPage"
-        self.driver.context.expected_page = "DashboardPage"
 
         # Teach MCP
         IntentGraphEngine().learn_transition("LoginPage", "login(valid)", "DashboardPage")

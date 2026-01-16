@@ -24,14 +24,26 @@ def before_scenario(context, _scenario):
     context.driver = DriverFactory.get_driver()
 
 def after_step(context, step):
+    # Always log step result
     context.reporter.log_step(step.name, step.status)
 
-    # If a step failed due to navigation mismatch, attempt flow repair
+    # Take screenshot only if step failed
+    if step.status == "failed":
+        import base64
+        png = context.driver.get_screenshot_as_png()
+        encoded = base64.b64encode(png).decode("utf-8")
+        context.reporter.attach_screenshot(step.name, encoded)
+
+    # Existing flow repair logic (keep this)
     if step.status == "failed" and hasattr(context, "current_page"):
         repairer = FlowRepairEngine()
-        action, next_page = repairer.repair(context.current_page, getattr(context, "expected_page", None), context.driver)
+        action, next_page = repairer.repair(
+            context.current_page,
+            getattr(context, "expected_page", None),
+            context.driver
+        )
+
         if action:
-            # Store new rerouted page for the next phase
             context.next_page = next_page
             repairer.learn(context.current_page, action, next_page)
 
@@ -58,6 +70,8 @@ def after_step(context, step):
         context.metrics["flows_broken"] += 1
     elif hasattr(context, "next_page"):
         context.metrics["flows_rerouted"] += 1
+    if step.status == "failed":
+        context.reporter.record_retry(step.name)
 
 def after_scenario(context, scenario):
     # If a new page name is encountered, auto-generate POM
@@ -65,3 +79,6 @@ def after_scenario(context, scenario):
         model = PageIntentParser.infer(context.next_page, context.driver)
         code = PageObjectGenerator.generate(model)
         PageRepoWriter.write(context.next_page, code)
+
+def before_step(context, step):
+    context.reporter.start_step(step.name)

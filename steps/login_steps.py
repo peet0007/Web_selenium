@@ -11,6 +11,8 @@ def step_open(context):
 def step_login(context):
     data = yaml.safe_load(open("data/users.yaml"))
     user = data["valid_user"]
+    context.current_page = "LoginPage"
+    context.expected_page = "DashboardPage"
     context.page.login(user["username"], user["password"])
 
 @then("user should see dashboard")

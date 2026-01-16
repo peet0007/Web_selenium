@@ -8,6 +8,7 @@ class DriverFactory:
     @staticmethod
     def get_driver(headless=False):
         options = webdriver.ChromeOptions()
+        options.binary_location = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
         options.add_argument("--start-maximized")
         options.add_argument("--disable-notifications")
         options.add_argument("--disable-infobars")
